@@ -396,6 +396,7 @@ footer .src li{font-size:12px}
 .art,.art svg,img,picture,video,figure img{filter:grayscale(1)!important}
 /* AdSense review period: hide empty ad placeholders and sponsor placeholders (filled ads still show) */
 .adslot:not(:has(ins.adsbygoogle[data-ad-status="filled"])){display:none!important}
+.cpbox{margin-bottom:22px;border-top:3px solid var(--rule);padding-top:8px}.cpbox h2{font-size:15px;margin-bottom:6px}.cpbox .cpdis{font-size:12px;line-height:1.5;color:var(--muted);margin-bottom:8px}.cpbox iframe{display:block}
 .sec:has(> .branded),.sec:has(#slider){display:none!important}
 .hero h1{font-family:var(--serif);font-weight:800;font-size:clamp(28px,3.8vw,46px);line-height:1.18;letter-spacing:-.025em;margin-block:10px 12px}
 .hero p{font-size:16px;color:var(--muted)}
@@ -1662,7 +1663,7 @@ function renderColumn(i){var x=COLUMNS[i],V=$("colview"),R=$("colrel");V.textCon
  V.appendChild(el("p",{class:"note colnote",text:"이 칼럼은 편집인의 현장 경험과 개인적 견해를 담은 글입니다. ‘편집인 추정·경험치·가정’으로 표시한 수치는 설명을 위한 추정이며, 출처를 밝힌 수치는 해당 기관의 공개 자료를 따릅니다."}));
  COLUMNS.forEach(function(y,j){if(j!==i&&y.body)R.appendChild(el("a",{href:colHref(j),class:"mini"},[el("b",{class:"hl",text:y.t}),el("span",{text:y.d})]))});
  var rn=NEWS.filter(function(n){return n.h.some(function(h){return x.h.indexOf(h)>=0})}).slice(0,4);
- if(rn.length){R.appendChild(el("h2",{style:"margin-top:18px",text:"관련 뉴스"}));rn.forEach(function(n){R.appendChild(el("a",{href:"#a"+n.i,class:"mini"},[el("b",{class:"hl",text:n.t})]))})}}
+ if(rn.length){R.appendChild(el("h2",{style:"margin-top:18px",text:"관련 뉴스"}));rn.forEach(function(n){R.appendChild(el("a",{href:"#a"+n.i,class:"mini"},[el("b",{class:"hl",text:n.t})]))})};var cpb=document.createElement("div");cpb.className="cpbox";cpb.innerHTML='<h2>실무자 추천</h2><p class="cpdis">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p><iframe src="https://coupa.ng/crC5sH" width="120" height="240" frameborder="0" scrolling="no" referrerpolicy="unsafe-url" loading="lazy" title="쿠팡 추천 상품"></iframe>';R.insertBefore(cpb,R.firstChild)}
 /* EDITOR POSTS — 카테고리별 Editor 직접 작성 글 (Firestore: edposts) */
 var EDP={items:[],loaded:false,p:null},EDP_CK="mo_edp_v1";try{var _edc=localStorage.getItem(EDP_CK);if(_edc){EDP.items=JSON.parse(_edc)||[];EDP.cached=true}}catch(e){}
 var EDP_PAGES={voice:"리더의 목소리",nexttv:"CTV·FAST·어드레서블",admarket:"Korea Ad-Market",opinion:"오피니언",archive:"주간 인기",datacenter:"데이터센터",glossary:"용어사전",lounge:"라운지",library:"지식센터"};
